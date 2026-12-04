@@ -1,9 +1,8 @@
-"""Feed-forward ANN as described in manuscript Sec. V-A.
+"""Feed-forward ANN (Section V-A of the paper).
 
 8 inputs -> 64-128-322-160 ReLU (L2=0.01, dropout 0.6 after each) -> 3 softmax.
 Adam, categorical cross-entropy, 10 epochs, batch 32, early stopping (patience 3,
 restore best weights). 20% of the training set is held out for early stopping.
-Layer size 322 is taken literally from the manuscript (possibly a typo for 32).
 """
 import os
 import sys

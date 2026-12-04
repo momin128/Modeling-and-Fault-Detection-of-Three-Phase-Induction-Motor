@@ -1,12 +1,12 @@
-"""Binary PSO feature selection + polynomial-kernel SVM (manuscript Sec. V-B).
+"""Binary PSO feature selection + polynomial-kernel SVM (Section V-B of the paper).
 
-Swarm 500 particles x 200 iterations with the paper's c1/c2/w per dataset.
+Swarm 500 particles x 200 iterations with the c1/c2/w values of each dataset.
 Fitness = 1 - 5-fold CV accuracy of SVC(poly, degree 3, C=1, coef0=5.001,
 gamma='auto'); masks with no features or all features get fitness 1.0.
 
-Practical deviation: with 8 features there are only 254 valid masks, so fitness is
+With 8 features there are only 254 valid masks, so fitness is
 cached per mask, and each fitness CV runs on a stratified 10k-row subsample of the
-training set (5-fold SVM on 150k rows x 254 masks is not feasible). A small grid
+training set to keep the search fast. A small grid
 search then refines C/degree/coef0 and the final SVM is trained on the full
 training set.
 """

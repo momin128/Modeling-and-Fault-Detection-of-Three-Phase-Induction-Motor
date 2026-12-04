@@ -1,4 +1,4 @@
-"""Gaussian Naive Bayes inside Bagging, wrapped in One-vs-Rest (manuscript Sec. V-C)."""
+"""Gaussian Naive Bayes inside Bagging, wrapped in One-vs-Rest (Section V-C of the paper)."""
 import sys
 
 from sklearn.ensemble import BaggingClassifier

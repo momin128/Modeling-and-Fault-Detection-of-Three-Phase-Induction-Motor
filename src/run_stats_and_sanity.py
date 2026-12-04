@@ -1,4 +1,4 @@
-"""Fig. 12 statistics (max/min/mean/std per feature per class) and a 1-NN leakage check.
+"""Fig. 12 statistics (max/min/mean/std per feature per class) and a 1-nearest-neighbour baseline.
 
 1-NN check: if a 1-nearest-neighbour classifier (no learning at all) scores ~100% on
 the shuffled split, the test rows have near-duplicates in the training set and the

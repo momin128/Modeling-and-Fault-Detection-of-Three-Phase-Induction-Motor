@@ -1,4 +1,4 @@
-"""Integrity of the published datasets."""
+"""Integrity of the datasets."""
 import hashlib
 
 import pandas as pd

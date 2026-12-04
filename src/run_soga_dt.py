@@ -1,6 +1,6 @@
-"""Self-organising GA feature selection + Decision Tree (manuscript Sec. V-D).
+"""Self-organising GA feature selection + Decision Tree (Section V-D of the paper).
 
-Searches the paper's configuration space: individuals {100, 500}, generations
+Configuration space: individuals {100, 500}, generations
 {50, 100, 150}, mutation rate {0.05, 0.1, 0.2}, selected features {4, 5, 6}.
 Fitness = 5-fold CV accuracy (training set) of DecisionTree(gini, max_depth=20,
 max_features='log2'). Self-organisation (Eq. 46): each individual's mutation rate

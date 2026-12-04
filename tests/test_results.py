@@ -12,9 +12,9 @@ MODELS = {"ANN": "ANN", "HPSO_SVM": "HPSO+SVM", "NB": "NB", "SOGA_DT": "SOGA+DT"
 def test_three_class_json_matches_comparison(root, ds, key):
     rec = json.loads((root / f"results/three_class/{key}_{ds}.json").read_text())
     m = rec["metrics"]
-    cmp_ = pd.read_csv(root / "results/three_class/comparison_with_paper.csv")
+    cmp_ = pd.read_csv(root / "results/three_class/results_summary.csv")
     row = cmp_[(cmp_.dataset == ds) & (cmp_.model == MODELS[key])].iloc[0]
-    assert row["Accuracy rerun"] == pytest.approx(m["accuracy"], abs=6e-5)
+    assert row["Accuracy"] == pytest.approx(m["accuracy"], abs=6e-5)
     cm = m["confusion_matrix"]
     assert sum(map(sum, cm)) == 65_928          # 30 % of 219,760
     assert sum(cm[i][i] for i in range(3)) / 65_928 == pytest.approx(m["accuracy"])

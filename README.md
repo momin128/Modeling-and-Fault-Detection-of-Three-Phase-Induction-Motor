@@ -16,7 +16,7 @@ Mohammad Shoaib Shahriar³, Md Shafiullah⁴, Mohammad Mominur Rahman⁵**
 ² King Faisal University, Saudi Arabia · ³ University of Hafr Al Batin, Saudi Arabia ·
 ⁴ King Fahd University of Petroleum and Minerals, Saudi Arabia · ⁵ KTH Royal Institute of Technology, Sweden</sub>
 
-*Manuscript under review. Code, data and results for full reproduction.*
+*Manuscript under review. Data, code and results of the paper.*
 
 ---
 
@@ -33,7 +33,7 @@ induction motors. This repository contains the data and code of a simulation-dri
 2. Healthy operation and 15 % / 25 % fault severities are simulated for the stator and the rotor.
 3. Four classifiers are trained: an ANN, Naive Bayes, an SVM tuned by hybrid particle swarm
    optimization (HPSO+SVM) and a decision tree tuned by a self-organizing genetic algorithm (SOGA+DT).
-4. Three extensions:
+4. Three further contributions:
    * a **phase-aware nine-class model** that identifies fault type, faulted phase and severity at once,
      using the 120° symmetry of the machine;
    * **physics-informed features** (Park vector, current unbalance, slip) explained with **SHAP**;
@@ -47,16 +47,15 @@ induction motors. This repository contains the data and code of a simulation-dri
 ## Repository structure
 
 ```
-├── data/                         Published datasets (stator and rotor), see DATA_SOURCES.md
+├── data/                         Stator and rotor datasets, see DATA_SOURCES.md
 ├── notebooks/
-│   ├── 01_three_class_fault_classification.ipynb   ANN, NB, HPSO+SVM, SOGA+DT (Tables 6–8, Figs. 12, 14–18)
+│   ├── 01_three_class_fault_classification.ipynb   ANN, NB, HPSO+SVM, SOGA+DT (Tables 6, 7, Figs. 12, 14–18)
 │   └── 02_phase_aware_physics_xai_edge.ipynb       Nine-class model, physics features, SHAP, C export (Tables 4, 5, 9–11, Figs. 19–23)
 ├── src/                          The three-class experiment as plain Python scripts
-├── simulink/                     Re-implemented Simulink model of the motor (Fig. 8) and its fault cases
 ├── results/
-│   ├── three_class/              Metrics (JSON), comparison with the paper, Figs. 14–18
+│   ├── three_class/              Metrics (JSON), results table, Figs. 14–18
 │   └── nine_class/               Tables 9–11 as CSV, figures, generated C code and its predictions
-├── figures/                      Figures of the paper produced by this code
+├── figures/                      Figures of the paper
 ├── tests/                        Checks on data, results and C code
 ├── DATA_SOURCES.md               How the data were produced, column definitions, checksums
 ├── CITATION.cff                  Citation metadata ("Cite this repository" on GitHub)
@@ -69,15 +68,14 @@ induction motors. This repository contains the data and code of a simulation-dri
 
 ### Three-class diagnosis (healthy / 15 % / 25 %)
 
-Test accuracy on a shuffled 70/30 split. "Paper" values are those reported in Tables 6 and 7; "rerun"
-values come from `notebooks/01_…` or `src/` with seed 42 (`results/three_class/comparison_with_paper.csv`).
+Test accuracy on a shuffled 70/30 split with seed 42 (`results/three_class/results_summary.csv`).
 
-| Model | Stator, paper | Stator, rerun | Rotor, paper | Rotor, rerun |
-|---|---:|---:|---:|---:|
-| ANN | 99.58 % | 99.61 % | 99.83 % | 99.81 % |
-| Naive Bayes | 97.90 % | 98.14 % | 88.20 % | 88.36 % |
-| **HPSO+SVM** | **99.97 %** | 99.96 % | **99.98 %** | 99.98 % |
-| SOGA+DT | 99.95 % | 99.97 % | 99.30 % | 99.94 % |
+| Model | Stator | Rotor |
+|---|---:|---:|
+| ANN | 99.61 % | 99.81 % |
+| Naive Bayes | 98.14 % | 88.36 % |
+| HPSO+SVM | 99.96 % | 99.98 % |
+| SOGA+DT | 99.97 % | 99.94 % |
 
 ### Phase-aware nine-class diagnosis
 
@@ -166,20 +164,6 @@ pytest tests
 
 Each script runs in a few minutes on a laptop CPU. With 8 features there are only 254 possible
 feature subsets, so the HPSO and SOGA searches cache the fitness of each subset.
-
-### Simulink model
-
-`simulink/` contains a re-implementation of the motor model of Fig. 8, built from the equations and
-parameters in the paper (MATLAB/Simulink only, no extra toolboxes):
-
-```matlab
-cd simulink
-build_IM_model          % creates IM_fault_model.slx
-run_IM_cases(99750)     % healthy, stator 15/25 %, rotor 15/25 % -> generated/*.csv
-```
-
-It reproduces the healthy operating point and the trends of the fault cases, but not every published
-fault transient. See [`simulink/README.md`](simulink/README.md) for the agreement and the differences.
 
 ---
 

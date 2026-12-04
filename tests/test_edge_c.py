@@ -1,4 +1,4 @@
-"""The exported C classifiers reproduce their stored predictions.
+"""The exported C classifiers give their stored predictions.
 
 The decision-tree arrays are read from the generated C files and evaluated in NumPy with the
 same float32 feature code, so this test needs no C compiler. If gcc/cc is available, every C file

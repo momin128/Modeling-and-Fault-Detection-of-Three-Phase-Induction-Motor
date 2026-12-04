@@ -1,6 +1,6 @@
-"""Shared data loading, splitting and metrics for the IM-motor fault rerun.
+"""Shared data loading, splitting and metrics for the induction-motor fault classifiers.
 
-Follows the manuscript (Section V): 8 features, 3 classes, shuffled 70/30 split,
+Section V of the paper: 8 features, 3 classes, shuffled 70/30 split,
 StandardScaler fitted on the training set only.
 """
 import json
