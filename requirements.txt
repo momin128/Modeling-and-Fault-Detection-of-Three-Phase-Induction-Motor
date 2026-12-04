@@ -1,0 +1,9 @@
+# Tested with Python 3.12 and the versions below
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+tensorflow>=2.15      # ANN models
+shap>=0.44            # notebook 02, explainability
+pytest>=7             # tests/

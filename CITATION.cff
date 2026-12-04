@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the paper below."
+title: "Phase-Aware, Explainable and Edge-Deployable Fault Diagnosis of Three-Phase Induction Motors: data and code"
+type: software
+license: MIT
+repository-code: "https://github.com/momin128/Modeling-and-Fault-Detection-of-Three-Phase-Induction-Motor"
+keywords:
+  - induction motor
+  - fault diagnosis
+  - physics-informed features
+  - explainable artificial intelligence
+  - edge computing
+  - machine learning
+authors: &authors
+  - given-names: Viswya Deb
+    family-names: Das
+    affiliation: "Hajee Mohammad Danesh Science and Technology University"
+  - given-names: Udoy Roy
+    family-names: Turza
+    affiliation: "Hajee Mohammad Danesh Science and Technology University"
+  - given-names: Md. Ilius Hasan
+    family-names: Pathan
+    affiliation: "Hajee Mohammad Danesh Science and Technology University"
+  - given-names: Md Shafiul
+    family-names: Alam
+    affiliation: "King Faisal University"
+  - given-names: Shaikh Hasib-Ul
+    family-names: Islam
+    affiliation: "Hajee Mohammad Danesh Science and Technology University"
+  - given-names: Mohammad Shoaib
+    family-names: Shahriar
+    affiliation: "University of Hafr Al Batin"
+  - given-names: Md
+    family-names: Shafiullah
+    affiliation: "King Fahd University of Petroleum and Minerals"
+  - given-names: Mohammad Mominur
+    family-names: Rahman
+    affiliation: "KTH Royal Institute of Technology"
+preferred-citation:
+  type: unpublished
+  title: "Phase-Aware, Explainable and Edge-Deployable Fault Diagnosis of Three-Phase Induction Motors Using Hybrid Machine Learning and Physics-Informed Features under Practical Load Conditions"
+  authors: *authors
+  year: 2026
+  notes: "Manuscript under review"

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# files created when the notebooks run locally
+notebooks/data/
+notebooks/results_nb/
+notebooks/results_268/
+# compiled C classifiers and timing runs
+results/nine_class/edge_c/*.exe
+results/nine_class/edge_c/*.pdb
+results/nine_class/edge_c/*_check.bin
+# Simulink: regenerated datasets (~100 MB) and build artefacts
+simulink/generated/
+simulink/slprj/
+simulink/*.slxc
+*.asv
+*.autosave

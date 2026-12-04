@@ -1,0 +1,4 @@
+*.csv  -text
+*.bin  binary
+*.slx  binary
+*.png  binary

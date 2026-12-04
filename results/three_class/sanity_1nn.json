@@ -1,0 +1,10 @@
+{
+  "stator": {
+    "accuracy_1nn": 0.9995752942604053,
+    "median_nn_distance_scaled": 0.0071756746078635025
+  },
+  "rotor": {
+    "accuracy_1nn": 0.9999089916272297,
+    "median_nn_distance_scaled": 0.005492492010425473
+  }
+}
