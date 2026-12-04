@@ -1,4 +1,4 @@
-# Re-implemented Simulink model of the 45 kW induction motor
+# Simulink model of the 45 kW induction motor
 
 This folder rebuilds the Simulink model of Fig. 8 of the paper from the equations in
 Sections II–III (Eqs. (9), (11), (15)–(18), (29) and (37)), Table 1 and Appendix Table A1.
