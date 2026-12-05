@@ -50,11 +50,10 @@ induction motors. This repository contains the data and code of a simulation-dri
 ├── data/                         Stator and rotor datasets, see DATA_SOURCES.md
 ├── notebooks/
 │   ├── 01_three_class_fault_classification.ipynb   ANN, NB, HPSO+SVM, SOGA+DT (Tables 6, 7, Figs. 12, 14–18)
-│   └── 02_phase_aware_physics_xai_edge.ipynb       Nine-class model, physics features, SHAP, C export (Tables 4, 5, 9–11, Figs. 19–23)
-├── src/                          The three-class experiment as plain Python scripts
+│   └── 02_phase_aware_physics_xai_edge.ipynb       Nine-class model, physics features, SHAP, C export (Tables 4, 5, 8–10, Figs. 19–23)
 ├── results/
 │   ├── three_class/              Metrics (JSON), results table, Figs. 14–18
-│   └── nine_class/               Tables 9–11 as CSV, figures, generated C code and its predictions
+│   └── nine_class/               Tables 8–10 as CSV, figures, generated C code and its predictions
 ├── figures/                      Figures of the paper
 ├── tests/                        Checks on data, results and C code
 ├── DATA_SOURCES.md               How the data were produced, column definitions, checksums
@@ -68,29 +67,35 @@ induction motors. This repository contains the data and code of a simulation-dri
 
 ### Three-class diagnosis (healthy / 15 % / 25 %)
 
-Test accuracy on a shuffled 70/30 split with seed 42 (`results/three_class/results_summary.csv`).
+Tables 6 and 7 of the paper: shuffled 70/30 split; recall and precision are macro-averaged and ROC-AUC
+is the one-vs-rest macro average (`results/three_class/results_summary.csv`).
 
-| Model | Stator | Rotor |
-|---|---:|---:|
-| ANN | 99.61 % | 99.81 % |
-| Naive Bayes | 98.14 % | 88.36 % |
-| HPSO+SVM | 99.96 % | 99.98 % |
-| SOGA+DT | 99.97 % | 99.94 % |
+| Dataset | Model | Accuracy | Recall | Precision | ROC-AUC |
+|---|---|---:|---:|---:|---:|
+| Stator | ANN | 0.9960 | 0.9951 | 0.9968 | 0.9982 |
+| Stator | Naive Bayes | 0.9814 | 0.9773 | 0.9788 | 0.9974 |
+| Stator | HPSO+SVM | 0.9996 | 0.9995 | 0.9996 | 0.9997 |
+| Stator | **SOGA+DT** | **0.9997** | **0.9996** | **0.9996** | **0.9998** |
+| Rotor | ANN | 0.9980 | 0.9976 | 0.9980 | 0.9999 |
+| Rotor | Naive Bayes | 0.8836 | 0.8579 | 0.8627 | 0.9684 |
+| Rotor | **HPSO+SVM** | **0.9998** | **0.9998** | **0.9998** | **1.0000** |
+| Rotor | SOGA+DT | 0.9994 | 0.9993 | 0.9993 | 0.9995 |
 
 ### Phase-aware nine-class diagnosis
 
-Classes: healthy; stator fault in phase A, B or C at 15 % and 25 %; broken rotor bars at 15 % and 25 %.
+Table 8 of the paper. Classes: healthy; stator fault in phase A, B or C at 15 % and 25 %; broken rotor bars at
+15 % and 25 %.
 
 | Features | DT | SVM | ANN | NB |
 |---|---:|---:|---:|---:|
-| Raw (8) | 99.94 % | 99.87 % | 98.69 % | 93.81 % |
-| Physics-informed (8) | 99.89 % | 99.74 % | 98.73 % | 93.54 % |
-| Raw + physics (16) | **99.96 %** | 99.86 % | 98.92 % | 94.14 % |
+| Raw (8) | 99.94 % | 99.87 % | 88.70 % | 93.81 % |
+| Physics-informed (8) | 99.89 % | 99.74 % | 97.27 % | 93.54 % |
+| Raw + physics (16) | **99.96 %** | 99.86 % | 98.67 % | 94.14 % |
 
 With raw + physics features, the decision tree identifies the faulted phase in 99.997 % of
 stator-fault samples.
 
-### Edge deployment (plain C, raw + physics features computed on the device)
+### Edge deployment (Table 10; plain C, raw + physics features computed on the device)
 
 | Model | Memory | Accuracy | C–Python agreement |
 |---|---:|---:|---:|
@@ -149,21 +154,21 @@ git clone https://github.com/momin128/Modeling-and-Fault-Detection-of-Three-Phas
 cd Modeling-and-Fault-Detection-of-Three-Phase-Induction-Motor
 pip install -r requirements.txt
 
-# three-class experiment as scripts (results go to results/three_class/)
-cd src
-python run_stats_and_sanity.py
-for ds in stator rotor; do
-  python run_nb.py $ds; python run_ann.py $ds; python run_hpso_svm.py $ds; python run_soga_dt.py $ds
-done
-python make_figures.py
+pip install jupyter
+
+# run a notebook from the notebooks/ folder (data are read from ../data)
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 01_three_class_fault_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace 02_phase_aware_physics_xai_edge.ipynb
 cd ..
 
 # checks
 pytest tests
 ```
 
-Each script runs in a few minutes on a laptop CPU. With 8 features there are only 254 possible
-feature subsets, so the HPSO and SOGA searches cache the fitness of each subset.
+On a desktop PC, notebook 01 takes about 10 minutes and notebook 02 about 4 minutes. With 8
+features there are only 254 possible feature subsets, so the HPSO and SOGA searches cache the
+fitness of each subset.
 
 ---
 
