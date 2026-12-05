@@ -2,7 +2,7 @@
 
 Both datasets were generated with the MATLAB/Simulink model of the 45 kW, 2-pole submersible
 induction motor described in Sections II–IV of the paper (machine parameters in Table A1, fault
-settings in Table 1). No measured fault data are included.
+settings in Table 1). The models are in `simulink/`. No measured fault data are included.
 
 ## Files
 

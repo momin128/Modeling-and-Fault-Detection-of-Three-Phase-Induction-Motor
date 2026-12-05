@@ -1,0 +1,2 @@
+1) First import the plant_voltage data in matlab as variables (an, bn, cn)
+2) For Ideal case use Stator_Fault model either turning the stator_fault_system block off or delay the block reponse using the step function.

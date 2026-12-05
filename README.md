@@ -48,6 +48,7 @@ induction motors. This repository contains the data and code of a simulation-dri
 
 ```
 ├── data/                         Stator and rotor datasets, see DATA_SOURCES.md
+├── simulink/                     MATLAB/Simulink models (stator and rotor fault) and measured supply voltages
 ├── notebooks/
 │   ├── 01_three_class_fault_classification.ipynb   ANN, NB, HPSO+SVM, SOGA+DT (Tables 6, 7, Figs. 12, 14–18)
 │   └── 02_phase_aware_physics_xai_edge.ipynb       Nine-class model, physics features, SHAP, C export (Tables 4, 5, 8–10, Figs. 19–23)
