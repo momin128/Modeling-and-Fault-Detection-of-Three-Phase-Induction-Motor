@@ -1,7 +1,6 @@
 <div align="center">
 
-# Phase-Aware and Explainable Fault Diagnosis of Three-Phase Induction Motors Using Hybrid Machine Learning 
-### and Physics-Informed Features under Practical Load Conditions: Towards Edge Deployment
+# Phase-Aware and Explainable Fault Diagnosis of Three-Phase Induction Motors Using Hybrid Machine Learning and Physics-Informed Features under Practical Load Conditions: Towards Edge Deployment
 
 [![Open three-class notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/momin128/Modeling-and-Fault-Detection-of-Three-Phase-Induction-Motor/blob/main/notebooks/01_three_class_fault_classification.ipynb)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
