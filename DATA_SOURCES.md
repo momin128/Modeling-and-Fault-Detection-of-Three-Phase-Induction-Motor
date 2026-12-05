@@ -31,7 +31,7 @@ The healthy class is the same simulation in both files (same rows, different ord
 * **Load:** full load; the healthy steady state is about 2,901 rpm, 165 N·m and 80 A RMS per phase.
 * **Healthy:** steady state for 199.5 s, sampled every 2 ms (99,750 samples).
 * **Stator fault:** inter-turn short circuit in phase A with 15 % or 25 % of the turns shorted
-  (Eq. (29)). Sampled every 10 µs for 0.6 s around the fault onset (60,005 samples per class).
+  (Eq. (29)). Sampled every 10 µs for 0.6 s after the fault onset at t = 20 s (60,005 samples per class).
 * **Rotor fault:** broken rotor bars with severity 15 % or 25 % (Eq. (37)). Same sampling as the stator
   fault.
 
